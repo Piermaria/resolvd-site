@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resolvd Ltd · IT consulting, infrastructure and app development</title>
+<meta name="description" content="Resolvd is an IT consultancy working with businesses in the UK and Italy: networks, security systems, Microsoft 365, app development, AI and IT procurement.">
+<link rel="canonical" href="https://resolvd.it/">
+<meta name="theme-color" content="#142838">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Resolvd Ltd">
+<meta property="og:title" content="Resolvd Ltd · IT consulting, infrastructure and app development">
+<meta property="og:description" content="Networks, security systems, Microsoft 365, app development, AI and IT procurement for businesses in the UK and Italy.">
+<meta property="og:url" content="https://resolvd.it/">
+<meta property="og:image" content="https://resolvd.it/og-image.png">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- Favicon: the Resolvd mark as inline SVG (turns white on dark browser tabs) -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='255 210 445 375'%3E%3Cstyle%3Epath{fill:%23142838}@media (prefers-color-scheme:dark){path{fill:%23fff}}%3C/style%3E%3Cpath d='M290 218H565C635 218 680 270 680 335C680 392 650 440 590 470L691 576H627L496 444Q491 430 507 418L592 415C620 412 636 380 636 340C636 296 612 266 578 266H400L460 327H548L551 334L339 545Q330 555 318 555H262L443 374Z'/%3E%3C/svg%3E">
+
+<style>
+  :root{
+    --petrol:#142838;
+    --petrol-2:#2A5D78;
+    --ink:#101B1F;
+    --muted:#4E5D63;
+    --line:#DCE4E6;
+    --bg:#FFFFFF;
+    --soft:#F4F7F8;
+    --radius:14px;
+    --max:1080px;
+    --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{margin:0;font-family:var(--font);color:var(--ink);background:var(--bg);line-height:1.6;font-size:1rem}
+  img,svg{display:block;max-width:100%}
+  a{color:var(--petrol-2)}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--petrol-2);outline-offset:3px;border-radius:6px}
+
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 1.25rem}
+  .skip{position:absolute;left:-999px;top:0;background:var(--petrol);color:#fff;padding:.6rem 1rem;z-index:10}
+  .skip:focus{left:1rem;top:1rem}
+
+  /* language toggle: English is the no-JS default */
+  html[lang="it"] .t-en{display:none}
+  html:not([lang="it"]) .t-it{display:none}
+
+  /* header */
+  header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(12px);-webkit-backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--petrol)}
+  .brand svg{width:38px;height:32px}
+  .brand span{font-weight:700;font-size:1.15rem;letter-spacing:.06em}
+  .lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+  .lang button{font:inherit;font-size:.8rem;font-weight:600;border:0;background:none;color:var(--muted);padding:.3rem .7rem;border-radius:999px;cursor:pointer}
+  .lang button[aria-pressed="true"]{background:var(--petrol);color:#fff}
+
+  /* hero */
+  .hero{padding:4.5rem 0 3.5rem}
+  .hero .wrap{display:grid;gap:2.5rem;align-items:center}
+  .eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--petrol-2);margin:0 0 1rem}
+  h1{font-size:clamp(2.1rem,6vw,3.4rem);line-height:1.08;letter-spacing:-.025em;margin:0 0 1.2rem;color:var(--petrol);font-weight:650}
+  .lead{font-size:1.15rem;color:var(--muted);max-width:34rem;margin:0 0 2rem}
+  .btn{display:inline-block;background:var(--petrol);color:#fff;text-decoration:none;font-weight:600;padding:.85rem 1.5rem;border-radius:999px;transition:background .2s}
+  .btn:hover{background:var(--petrol-2)}
+  .hero-art{color:var(--petrol);opacity:.9;max-width:420px;justify-self:center;width:100%}
+
+  /* sections */
+  section{padding:4rem 0}
+  .alt{background:var(--soft)}
+  h2{font-size:clamp(1.6rem,4vw,2.2rem);letter-spacing:-.02em;line-height:1.15;margin:0 0 .6rem;color:var(--petrol);font-weight:650}
+  .intro{color:var(--muted);max-width:40rem;margin:0 0 2.5rem}
+
+  .grid{display:grid;gap:1rem;list-style:none;margin:0;padding:0}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem}
+  .card svg{width:30px;height:30px;color:var(--petrol);margin-bottom:1rem}
+  .card h3{margin:0 0 .4rem;font-size:1.1rem;color:var(--ink)}
+  .card p{margin:0;color:var(--muted);font-size:.95rem}
+
+  .about{display:grid;gap:2rem}
+  .about p{margin:0 0 1rem;max-width:40rem}
+  .facts{list-style:none;margin:0;padding:0;display:grid;gap:.9rem}
+  .facts li{border-left:2px solid var(--petrol);padding:.2rem 0 .2rem 1rem;color:var(--muted)}
+  .facts strong{display:block;color:var(--ink)}
+
+  .contact{text-align:center}
+  .contact .intro{margin-left:auto;margin-right:auto}
+  .form{max-width:34rem;margin:0 auto;text-align:left;display:grid;gap:1rem}
+  .field label{display:block;font-size:.9rem;font-weight:600;margin-bottom:.35rem}
+  .field input,.field textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:1px solid #B9C7CB;border-radius:10px;padding:.75rem .9rem}
+  .field textarea{min-height:140px;resize:vertical}
+  .field input:focus,.field textarea:focus{outline:none;border-color:var(--petrol-2);box-shadow:0 0 0 3px rgba(42,93,120,.22)}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .form .btn{border:0;cursor:pointer;font:inherit;font-weight:600;justify-self:start}
+  .form .btn[disabled]{opacity:.6;cursor:default}
+  .note{font-size:.8rem;color:var(--muted);margin:0}
+  .status{font-size:.95rem;margin:0;min-height:1.5em}
+  .status.ok{color:#1B6B3A}
+  .status.err{color:#A12B2B}
+  @media (min-width:640px){.row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}}
+
+  footer{border-top:1px solid var(--line);padding:2rem 0;font-size:.82rem;color:var(--muted)}
+  footer p{margin:.3rem 0}
+
+  @media (min-width:640px){
+    .grid{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (min-width:900px){
+    .hero{padding:6rem 0 5rem}
+    .hero .wrap{grid-template-columns:1.2fr 1fr}
+    .grid{grid-template-columns:repeat(3,1fr)}
+    .about{grid-template-columns:1.4fr 1fr;align-items:start}
+    section{padding:5.5rem 0}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main"><span class="t-en" lang="en">Skip to content</span><span class="t-it" lang="it">Vai al contenuto</span></a>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="Resolvd, home">
+      <svg viewBox="255 210 445 375" aria-hidden="true"><path fill="currentColor" d="M290 218H565C635 218 680 270 680 335C680 392 650 440 590 470L691 576H627L496 444Q491 430 507 418L592 415C620 412 636 380 636 340C636 296 612 266 578 266H400L460 327H548L551 334L339 545Q330 555 318 555H262L443 374Z"/></svg>
+      <span>RESOLVD</span>
+    </a>
+    <div class="lang" role="group" aria-label="Language / Lingua">
+      <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-set-lang="it" aria-pressed="false">IT</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero" id="top">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow"><span class="t-en" lang="en">IT consulting · UK &amp; Italy</span><span class="t-it" lang="it">Consulenza IT · Regno Unito e Italia</span></p>
+        <h1>
+          <span class="t-en" lang="en">Technology that just works, for your business.</span>
+          <span class="t-it" lang="it">Tecnologia che funziona, per la tua azienda.</span>
+        </h1>
+        <p class="lead">
+          <span class="t-en" lang="en">Networks, security, Microsoft 365, custom apps and AI. Planned properly, set up once and looked after.</span>
+          <span class="t-it" lang="it">Reti, sicurezza, Microsoft 365, app su misura e intelligenza artificiale. Progettati con cura, configurati bene e seguiti nel tempo.</span>
+        </p>
+        <a class="btn" href="#contact"><span class="t-en" lang="en">Get in touch</span><span class="t-it" lang="it">Contattaci</span></a>
+      </div>
+
+      <!-- Thin line drawing: connected nodes -->
+      <svg class="hero-art" viewBox="0 0 400 300" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
+        <rect x="150" y="110" width="100" height="80" rx="12"/>
+        <path d="M175 135h50M175 150h50M175 165h30"/>
+        <circle cx="60" cy="60" r="18"/><circle cx="340" cy="60" r="18"/>
+        <circle cx="60" cy="240" r="18"/><circle cx="340" cy="240" r="18"/>
+        <circle cx="200" cy="30" r="10"/><circle cx="200" cy="270" r="10"/>
+        <path d="M74 72l76 50M326 72l-76 50M74 228l76-50M326 228l-76-50M200 40v70M200 190v70" stroke-dasharray="3 5"/>
+        <path d="M52 60h16M60 52v16M332 60l6 6 10-12"/>
+        <rect x="51" y="233" width="18" height="14" rx="2"/>
+        <path d="M333 236h14M333 244h9"/>
+      </svg>
+    </div>
+  </div>
+
+  <section class="alt" id="services" aria-labelledby="services-title">
+    <div class="wrap">
+      <h2 id="services-title"><span class="t-en" lang="en">Services</span><span class="t-it" lang="it">Servizi</span></h2>
+      <p class="intro">
+        <span class="t-en" lang="en">One point of contact for the technology side of your business, from the first cable to the apps your team uses every day.</span>
+        <span class="t-it" lang="it">Un unico riferimento per tutta la parte tecnologica della tua azienda, dal primo cavo alle app che il tuo team usa ogni giorno.</span>
+      </p>
+
+      <ul class="grid">
+        <li class="card">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 12a17 17 0 0 1 24 0M8 16.5a11 11 0 0 1 16 0M12 21a5 5 0 0 1 8 0"/><circle cx="16" cy="25" r="1.2" fill="currentColor"/></svg>
+          <h3><span class="t-en" lang="en">Networks &amp; Wi-Fi</span><span class="t-it" lang="it">Reti e Wi-Fi</span></h3>
+          <p><span class="t-en" lang="en">Design, installation and hardening of business networks, from a single office to multi-site setups.</span><span class="t-it" lang="it">Progettazione, installazione e messa in sicurezza di reti aziendali, dal singolo ufficio a più sedi.</span></p>
+        </li>
+        <li class="card">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4l10 4v7c0 6.5-4.3 11-10 13C10.3 26 6 21.5 6 15V8z"/><path d="M11.5 16l3 3 6-6.5"/></svg>
+          <h3><span class="t-en" lang="en">Security systems</span><span class="t-it" lang="it">Sistemi di sicurezza</span></h3>
+          <p><span class="t-en" lang="en">CCTV, access control and alarm integration, set up to work together and stay easy to manage.</span><span class="t-it" lang="it">Videosorveglianza, controllo accessi e integrazione allarmi, pensati per lavorare insieme ed essere semplici da gestire.</span></p>
+        </li>
+        <li class="card">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 23h15a5 5 0 0 0 .6-10A7 7 0 0 0 11 11.5 5.8 5.8 0 0 0 9 23z"/></svg>
+          <h3><span class="t-en" lang="en">Microsoft 365 &amp; devices</span><span class="t-it" lang="it">Microsoft 365 e dispositivi</span></h3>
+          <p><span class="t-en" lang="en">Tenant setup, Entra ID, Intune device management, Teams, SharePoint and intranets, migrations and user training.</span><span class="t-it" lang="it">Configurazione tenant, Entra ID, gestione dispositivi con Intune, Teams, SharePoint e intranet, migrazioni e formazione.</span></p>
+        </li>
+        <li class="card">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3.5" width="14" height="25" rx="3"/><path d="M13.5 12l-2.5 3 2.5 3M18.5 12l2.5 3-2.5 3"/><path d="M14.5 25h3"/></svg>
+          <h3><span class="t-en" lang="en">App development</span><span class="t-it" lang="it">Sviluppo app</span></h3>
+          <p><span class="t-en" lang="en">Custom web and iPhone apps, Microsoft 365 add-ins and SharePoint web parts, built around how your team actually works.</span><span class="t-it" lang="it">App web e iPhone su misura, add-in per Microsoft 365 e web part SharePoint, costruite attorno al modo in cui lavora il tuo team.</span></p>
+        </li>
+        <li class="card">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4v4M16 24v4M4 16h4M24 16h4"/><rect x="9" y="9" width="14" height="14" rx="3"/><path d="M13 19l2-6 2 6M13.7 17h2.6M20 13v6"/></svg>
+          <h3><span class="t-en" lang="en">AI &amp; automation</span><span class="t-it" lang="it">AI e automazione</span></h3>
+          <p><span class="t-en" lang="en">Practical use of AI tools, agents and workflow automation, introduced safely and with clear rules.</span><span class="t-it" lang="it">Uso concreto di strumenti AI, agenti e automazioni, introdotti in sicurezza e con regole chiare.</span></p>
+        </li>
+        <li class="card">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10l11-5 11 5-11 5z"/><path d="M5 10v12l11 5 11-5V10M16 15v12"/></svg>
+          <h3><span class="t-en" lang="en">Procurement &amp; support</span><span class="t-it" lang="it">Forniture e assistenza</span></h3>
+          <p><span class="t-en" lang="en">Choosing and negotiating hardware, telephony, printers and AV, then ongoing support and system administration.</span><span class="t-it" lang="it">Scelta e trattativa su hardware, telefonia, stampanti e audio-video, poi assistenza continuativa e amministrazione di sistema.</span></p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="about-title">
+    <div class="wrap about">
+      <div>
+        <h2 id="about-title"><span class="t-en" lang="en">About</span><span class="t-it" lang="it">Chi siamo</span></h2>
+        <p>
+          <span class="t-en" lang="en">Resolvd is a small IT consultancy based in London, working with companies in the UK and Italy. We take care of the whole picture, infrastructure, cloud and software, so you deal with one person who knows how everything fits together.</span>
+          <span class="t-it" lang="it">Resolvd è una piccola società di consulenza IT con sede a Londra, che lavora con aziende nel Regno Unito e in Italia. Seguiamo il quadro completo, infrastruttura, cloud e software, così hai un solo interlocutore che sa come si incastra ogni pezzo.</span>
+        </p>
+        <p>
+          <span class="t-en" lang="en">We prefer simple, well-documented solutions over complicated ones, and we stick around after go-live.</span>
+          <span class="t-it" lang="it">Preferiamo soluzioni semplici e ben documentate a quelle complicate, e restiamo al tuo fianco anche dopo l'avvio.</span>
+        </p>
+      </div>
+      <ul class="facts">
+        <li><strong><span class="t-en" lang="en">Bilingual</span><span class="t-it" lang="it">Bilingue</span></strong><span class="t-en" lang="en">English and Italian</span><span class="t-it" lang="it">Inglese e italiano</span></li>
+        <li><strong><span class="t-en" lang="en">Clients</span><span class="t-it" lang="it">Clienti</span></strong><span class="t-en" lang="en">SMEs in the UK and Italy</span><span class="t-it" lang="it">PMI nel Regno Unito e in Italia</span></li>
+        <li><strong><span class="t-en" lang="en">End to end</span><span class="t-it" lang="it">Dall'inizio alla fine</span></strong><span class="t-en" lang="en">From planning to day-to-day support</span><span class="t-it" lang="it">Dalla progettazione all'assistenza quotidiana</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="alt contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <h2 id="contact-title"><span class="t-en" lang="en">Contact</span><span class="t-it" lang="it">Contatti</span></h2>
+      <p class="intro">
+        <span class="t-en" lang="en">Tell us briefly what you need and we'll get back to you.</span>
+        <span class="t-it" lang="it">Raccontaci in breve di cosa hai bisogno e ti risponderemo al più presto.</span>
+      </p>
+      <!-- Replace YOUR_FORM_ID with the ID Formspree gives you -->
+      <form class="form" id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <div class="row">
+          <div class="field">
+            <label for="f-name"><span class="t-en" lang="en">Name</span><span class="t-it" lang="it">Nome</span></label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="f-email"><span class="t-en" lang="en">Email</span><span class="t-it" lang="it">Email</span></label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-company"><span class="t-en" lang="en">Company (optional)</span><span class="t-it" lang="it">Azienda (facoltativo)</span></label>
+          <input id="f-company" name="company" type="text" autocomplete="organization">
+        </div>
+        <div class="field">
+          <label for="f-message"><span class="t-en" lang="en">How can we help?</span><span class="t-it" lang="it">Come possiamo aiutarti?</span></label>
+          <textarea id="f-message" name="message" required></textarea>
+        </div>
+
+        <!-- Spam trap: hidden from people, bots tend to fill it in -->
+        <div class="hp" aria-hidden="true">
+          <label for="f-gotcha">Leave this empty</label>
+          <input id="f-gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <p class="note">
+          <span class="t-en" lang="en">We only use these details to reply to you. Messages are delivered through Formspree and are not used for marketing or shared with anyone else. To have your message deleted, just ask in your message or reply.</span>
+          <span class="t-it" lang="it">Usiamo questi dati solo per risponderti. I messaggi vengono inoltrati tramite Formspree e non sono usati per marketing né condivisi con altri. Se vuoi che il tuo messaggio venga cancellato, basta chiederlo.</span>
+        </p>
+
+        <button class="btn" type="submit"><span class="t-en" lang="en">Send message</span><span class="t-it" lang="it">Invia messaggio</span></button>
+        <p class="status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>&copy; <span id="year">2026</span> Resolvd Ltd</p>
+    <p>
+      Resolvd Ltd · <span class="t-en" lang="en">Registered in England and Wales</span><span class="t-it" lang="it">Registrata in Inghilterra e Galles</span>
+      · <span class="t-en" lang="en">Company No.</span><span class="t-it" lang="it">Numero di registrazione</span> 16317099
+      <!-- Add only if VAT-registered:  · VAT No. GB000000000 -->
+    </p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var meta = {
+      en: {
+        title: "Resolvd Ltd · IT consulting, infrastructure and app development",
+        desc: "Resolvd is an IT consultancy working with businesses in the UK and Italy: networks, security systems, Microsoft 365, app development, AI and IT procurement."
+      },
+      it: {
+        title: "Resolvd Ltd · Consulenza IT, infrastrutture e sviluppo app",
+        desc: "Resolvd è una società di consulenza IT per aziende nel Regno Unito e in Italia: reti, sicurezza, Microsoft 365, sviluppo app, AI e forniture IT."
+      }
+    };
+    var buttons = document.querySelectorAll("[data-set-lang]");
+
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      document.title = meta[lang].title;
+      document.querySelector('meta[name="description"]').setAttribute("content", meta[lang].desc);
+      buttons.forEach(function (b) {
+        b.setAttribute("aria-pressed", b.getAttribute("data-set-lang") === lang ? "true" : "false");
+      });
+    }
+
+    buttons.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var lang = b.getAttribute("data-set-lang");
+        setLang(lang);
+        history.replaceState(null, "", lang === "it" ? "#it" : location.pathname);
+      });
+    });
+
+    // No cookies or storage: language comes from the URL (#it) or the browser setting.
+    var start = location.hash === "#it" ? "it"
+      : location.hash === "#en" ? "en"
+      : (navigator.language || "").toLowerCase().indexOf("it") === 0 ? "it" : "en";
+    setLang(start);
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Send the form in the background so visitors stay on the page.
+    // Without JavaScript it still works as a normal POST to Formspree.
+    var form = document.getElementById("contact-form");
+    var status = document.getElementById("form-status");
+    var msgs = {
+      en: { sending: "Sending…", ok: "Thanks, your message has been sent. We'll be in touch soon.", err: "Something went wrong. Please try again in a moment." },
+      it: { sending: "Invio in corso…", ok: "Grazie, il messaggio è stato inviato. Ti risponderemo a breve.", err: "Qualcosa non ha funzionato. Riprova tra poco." }
+    };
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var lang = document.documentElement.lang === "it" ? "it" : "en";
+      var btn = form.querySelector("button[type=submit]");
+      btn.disabled = true;
+      status.className = "status";
+      status.textContent = msgs[lang].sending;
+      fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })
+        .then(function (r) {
+          if (!r.ok) throw new Error();
+          form.reset();
+          status.className = "status ok";
+          status.textContent = msgs[lang].ok;
+        })
+        .catch(function () {
+          status.className = "status err";
+          status.textContent = msgs[lang].err;
+        })
+        .then(function () { btn.disabled = false; });
+    });
+  })();
+</script>
+</body>
+</html>
